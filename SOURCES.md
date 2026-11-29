@@ -1,9 +1,7 @@
-# Design sources
-JZ 的规则为独立编写，不复制上游代码或完整提示词。
-设计参考（上游版本、许可证尚待本次独立核实，不声称获得其授权或兼容认证）：
-- ADHD Responder: https://github.com/dean652/claude-adhd-skill
-- DxSkills: https://github.com/sounny/dxskills
-- Caveman: https://github.com/JuliusBrussee/caveman
-- Visual Explainer: https://github.com/nicobailon/visual-explainer
-- W3C Cognitive Accessibility: https://www.w3.org/TR/coga-usable/
-核心设计：减少信息负担、简化语言、保持事实完整性、按信息类型选择视觉表达。
+# Pinned upstream engines
+Full original repositories are referenced by Git submodules, not condensed or modified. Upstream copyright/license/NOTICE files remain in the corresponding checkout.
+- ADHD Responder: https://github.com/dean652/claude-adhd-skill @ 63c035e2fc49d84e97e7daeab2178bcb23d0dba1 (MIT)
+- DxSkills: https://github.com/sounny/dxskills @ 725e548b8ed047899eff0e9695807981984e8d23 (MIT)
+- Caveman: https://github.com/JuliusBrussee/caveman @ 4df9715b97f1e7bfb2d5ca8a25a3a4526a8f977e (Apache-2.0, historical MIT and third-party notices; see LICENSING.md)
+- Visual Explainer: https://github.com/nicobailon/visual-explainer @ 916b21212eac7ed002d00ef5dd12695099775521 (MIT, bundled third-party notices)
+Root licenses verified via GitHub repository metadata; Caveman LICENSING.md read. Not a complete file-level license audit. Preserve all notices; verify specific distribution obligations before repackaging. No implied upstream endorsement.

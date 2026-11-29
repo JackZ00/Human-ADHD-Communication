@@ -1,15 +1,14 @@
-# JZ
-统一 Agent 表达 Skill：结论优先、降低认知负荷、视觉优先、渐进式披露。
+# JZ v2 — Communication Engine
+The original four engines remain intact. JZ is the routing and conflict-resolution layer, not a replacement summary. The master branch retains v1.
 
-## Install / 安装
-将仓库内容放入支持 Agent Skills 的运行时所配置的技能目录下的 jz 文件夹。入口为 SKILL.md，references 必须保留相对路径。不同运行时安装方式不同；不要假设 Grok Bot 已支持该目录或自动发现机制。
-如果只支持系统指令，可将 SKILL.md 核心规则作为用户表达偏好，并在需要时通过文件读取工具加载相应模块。
-要求运行时具备文件读取能力，才能实现真正的按需加载；如果平台强制预加载所有文件，本 Skill 不能改变该行为。
+## Install
+```sh
+git clone --branch v2 --recurse-submodules https://github.com/JackZ00/JZ.git jz
+cd jz
+python3 tests/check_v2.py
+```
+For an existing checkout: switch to v2, then git submodule update --init --recursive. Review upstream dependencies before executing tools. Do not install all four engines as auto-activated standalone skills. Register only JZ's root SKILL.md in your host, keeping the relative engine paths. The host must support on-demand file reads and must not inject all files into context. Git checkout size is not model input token count.
 
-## Use / 使用
-普通问题只使用 SKILL.md。关系、数据、比较、交互报告、长文分别读取对应 reference。避免重复读取已在上下文中的同一版本。
-适用于人机汇报，不强制改变 Agent 间机器通信格式。
-
-## Validation / 验收
-运行 tests/check.py 检查本地结构；按 tests/cases.md 进行同模型对照测试。实际 Input/Output/Cached Tokens 以运行时记录为准。
-当前为初始实现；尚未完成 Grok Bot 运行时实测或模型效果对照实验。
+## Runtime
+Simple queries: root only. Specialist needs: original engine instructions, plus only their selected dependencies. See core/routing.md for combinations. The legacy references/ directory and v1 tests are retained for comparison, not part of v2 routing.
+No automatic updates or setup scripts. Update pins deliberately and rerun checks. Grok Bot compatibility and live token benchmarks remain unverified; see workflows/validation.md.

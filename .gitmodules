@@ -1,0 +1,12 @@
+[submodule "engines/adhd-responder"]
+	path = engines/adhd-responder
+	url = https://github.com/dean652/claude-adhd-skill.git
+[submodule "engines/dxskills"]
+	path = engines/dxskills
+	url = https://github.com/sounny/dxskills.git
+[submodule "engines/caveman"]
+	path = engines/caveman
+	url = https://github.com/JuliusBrussee/caveman.git
+[submodule "engines/visual-explainer"]
+	path = engines/visual-explainer
+	url = https://github.com/nicobailon/visual-explainer.git
