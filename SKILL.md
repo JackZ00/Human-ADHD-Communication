@@ -1,8 +1,8 @@
 ---
-name: jz-communication
-description: JZ communication engine. Answer first, preserve facts, and route only necessary original cognitive and visual workflows for human-facing communication.
+name: human-adhd-communication
+description: Human-ADHD-Communication engine. Answer first, preserve facts, and route only necessary original cognitive and visual workflows for human-facing communication.
 ---
-# JZ-Communication v2
+# Human-ADHD-Communication v2
 Default: answer first, one idea per sentence, short active language, at most three primary points. Preserve numbers, negations, conditions, source evidence and risks. No filler. Do not shorten requested artifacts at the cost of completeness.
 
 ## Routing (per turn)
