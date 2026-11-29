@@ -1,5 +1,5 @@
 # Routing and conflict resolution
-An engine is a library, not a mandatory stage. Use the root SKILL.md fast path first. All paths below are relative to repository root. Original files remain unmodified in pinned submodules.
+An engine is a library, not a mandatory stage. Use the root SKILL.md fast path first. All paths below are relative to repository root. Original communication workflows are directly visible under engines/. Full upstream repositories remain pinned under upstream/; never load them by default.
 
 | Trigger | Original workflow | Stop condition |
 |---|---|---|
