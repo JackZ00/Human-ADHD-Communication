@@ -1,0 +1,13 @@
+{
+  "name": "human-adhd-communication",
+  "owner": {
+    "name": "JackZ00"
+  },
+  "plugins": [
+    {
+      "name": "human-adhd-communication",
+      "source": "./plugins/human-adhd-communication",
+      "description": "Visual-first, concise, accessible communication with on-demand original workflows."
+    }
+  ]
+}

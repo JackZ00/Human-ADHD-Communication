@@ -1,0 +1,6 @@
+{
+  "name": "human-adhd-communication",
+  "version": "2.1.0",
+  "description": "Visual-first, concise, accessible communication with on-demand original workflows.",
+  "skills": "./skills/"
+}

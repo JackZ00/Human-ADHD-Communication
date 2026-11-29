@@ -1,11 +1,51 @@
 # Human-ADHD-Communication
 
-> **Think Deep. Speak Simple.**  
-> 深度思考，极简表达。
+**Think Deep. Speak Simple.**
 
-An Agent Skill for visual-first, concise, accessible human communication, with original specialist workflows loaded only when needed.
+## Install / 安装
 
-[快速安装](#快速安装) · [使用示例](#使用示例) · [判断逻辑](#判断逻辑) · [token-控制](#token-控制) · [English overview](#english-overview)
+### Codex / ChatGPT desktop — 添加插件市场
+
+- 来源: `JackZ00/Human-ADHD-Communication`
+- Git 引用: `master`
+- 稀疏路径: 留空
+
+添加市场后，在该市场中选择 human-adhd-communication 并安装。
+
+CLI: `codex plugin marketplace add JackZ00/Human-ADHD-Communication --ref master`
+
+### Claude Code
+
+`/plugin marketplace add JackZ00/Human-ADHD-Communication`
+
+`/plugin install human-adhd-communication@human-adhd-communication`
+
+### 通用 Agent Skills / Grok
+
+复制完整目录 [skills/human-adhd-communication](plugins/human-adhd-communication/skills/human-adhd-communication) 至客户端支持的技能目录；只注册其中唯一的 SKILL.md。实际客户端安装与安全扫描尚未验证。
+
+### 直接上传 ZIP
+
+创建插件界面需要单独打包 `plugins/human-adhd-communication/`，不要把整个 marketplace 仓库 ZIP 当作单插件 ZIP。独立 Skill 上传则打包该插件中的 `skills/human-adhd-communication/`。
+
+### 保留完整本地工具
+
+[full-upstream 分支](https://github.com/JackZ00/Human-ADHD-Communication/tree/full-upstream) 保留完整本地版本及固定上游引用。当前插件共享唯一核心 Skill，不默认执行本地脚本。
+
+## 项目结构
+
+```text
+.agents/plugins/marketplace.json
+.claude-plugin/marketplace.json
+plugins/human-adhd-communication/
+  plugin.json
+  .codex-plugin/plugin.json
+  .claude-plugin/plugin.json
+  skills/human-adhd-communication/
+    SKILL.md
+    references/
+    SOURCES.md
+```
 
 ## 这个项目是做什么的？
 
@@ -23,45 +63,6 @@ An Agent Skill for visual-first, concise, accessible human communication, with o
 | 每轮加载过多 Skill | 单一入口，按需调用原始能力 |
 
 **目标不是少思考，而是让用户少花时间理解。**
-
-## 快速安装
-
-**ChatGPT 云端：** [下载 master ZIP](https://github.com/JackZ00/Human-ADHD-Communication/archive/refs/heads/master.zip)，在 Plugins → Skills → Add → Upload from your computer 上传。此包只有一个根 SKILL.md。实际上传、安全扫描和账户权限仍需验证。
-
-### 方式 A：安装单入口 Skill
-
-```bash
-git clone https://github.com/JackZ00/Human-ADHD-Communication.git human-adhd-communication
-cd human-adhd-communication
-```
-
-将整个目录放入 Agent 支持的 Skill 搜索路径，或通过其 Skill 管理界面注册根目录的 [SKILL.md](SKILL.md)。
-
-**只注册一个入口：human-adhd-communication。** 不要分别自动注册 references/engines/ 内的原始 Skill，否则可能重复加载。
-
-| 环境 | 安装方式 |
-|---|---|
-| Codex CLI / Claude Code / 其他 Agent Skills 客户端 | 使用该客户端版本配置的技能目录 |
-| Grok Bot | 使用其 Skill 管理入口，保留完整目录并确认嵌套文件读取能力 |
-| 只支持系统提示词的环境 | 使用根 SKILL.md；无文件读取能力时只能体验核心规则 |
-
-上述运行环境尚未进行实际安装验证。具体目录、调用语法及文件读取能力由宿主决定。
-
-### 方式 B：快速体验（无需安装）
-
-将以下指令发送给 Agent：
-
-> 第一行直接回答问题，一句一事，只保留影响判断的信息。根据我需要理解的内容选择极简文字、图形或交互报告。保留关键事实、风险和不确定性。
-
-这只是核心风格体验，不等于完整 Skill。
-
-### 方式 C：获取完整上游资源（可选）
-
-```bash
-git clone --branch full-upstream --recurse-submodules https://github.com/JackZ00/Human-ADHD-Communication.git human-adhd-communication-local
-```
-
-默认分支不含子模块；上述命令仅用于获取独立的本地完整版本。渲染、转录或其他扩展工具可能需要额外依赖；执行前核对原项目文档和权限。
 
 ## 使用示例
 
@@ -152,28 +153,28 @@ flowchart TD
 
 例如，Caveman 的精简规则不能破坏 dx-write 的真实个人语气；风险、否定条件、不可逆操作必须表达清楚；视觉效果不能替代证据。
 
-详见 [references/routing.md](references/routing.md)。
+详见 [references/routing.md](plugins/human-adhd-communication/skills/human-adhd-communication/references/routing.md)。
 
 ## 四个原始引擎如何协作
 
 | 引擎 | 表达链位置 | 原始能力 |
 |---|---|---|
-| [ADHD Responder](references/engines/adhd-responder/workflow.md) | 信息组织、输出检查 | 表达结构、阅读锚点、步骤与自检 |
-| [DxSkills](references/engines/dxskills/) | 输入理解、信息整理、写作 | 六个原始子技能及模板 |
-| [Caveman](references/engines/caveman/skills/caveman/workflow.md) | 语言生成 | 技术事实保护、精简模式及例外 |
-| [Visual Explainer](references/engines/visual-explainer/plugins/visual-explainer/workflow.md) | 视觉生成 | 设计规范、命令、模板、渲染设计参考 |
+| [ADHD Responder](plugins/human-adhd-communication/skills/human-adhd-communication/references/engines/adhd-responder/workflow.md) | 信息组织、输出检查 | 表达结构、阅读锚点、步骤与自检 |
+| [DxSkills](plugins/human-adhd-communication/skills/human-adhd-communication/references/engines/dxskills/) | 输入理解、信息整理、写作 | 六个原始子技能及模板 |
+| [Caveman](plugins/human-adhd-communication/skills/human-adhd-communication/references/engines/caveman/skills/caveman/workflow.md) | 语言生成 | 技术事实保护、精简模式及例外 |
+| [Visual Explainer](plugins/human-adhd-communication/skills/human-adhd-communication/references/engines/visual-explainer/plugins/visual-explainer/workflow.md) | 视觉生成 | 设计规范、命令、模板、渲染设计参考 |
 
 <details>
 <summary>展开：DxSkills 的六个模块</summary>
 
 | 模块 | 功能 |
 |---|---|
-| [dx-dump](references/engines/dxskills/skills/dx-dump/workflow.md) | 零散想法 → 结构化方案 |
-| [dx-read](references/engines/dxskills/skills/dx-read/workflow.md) | 长文 → 重点、证据和决策 |
-| [dx-write](references/engines/dxskills/skills/dx-write/workflow.md) | 草稿 → 保留原有语气 |
-| [dx-interview](references/engines/dxskills/skills/dx-interview/workflow.md) | 不明确需求 → 分阶段访谈 |
-| [dx-map](references/engines/dxskills/skills/dx-map/workflow.md) | 关系与流程 → 空间结构 |
-| [dx-voice](references/engines/dxskills/skills/dx-voice/workflow.md) | 语音 → 结构化内容 |
+| [dx-dump](plugins/human-adhd-communication/skills/human-adhd-communication/references/engines/dxskills/skills/dx-dump/workflow.md) | 零散想法 → 结构化方案 |
+| [dx-read](plugins/human-adhd-communication/skills/human-adhd-communication/references/engines/dxskills/skills/dx-read/workflow.md) | 长文 → 重点、证据和决策 |
+| [dx-write](plugins/human-adhd-communication/skills/human-adhd-communication/references/engines/dxskills/skills/dx-write/workflow.md) | 草稿 → 保留原有语气 |
+| [dx-interview](plugins/human-adhd-communication/skills/human-adhd-communication/references/engines/dxskills/skills/dx-interview/workflow.md) | 不明确需求 → 分阶段访谈 |
+| [dx-map](plugins/human-adhd-communication/skills/human-adhd-communication/references/engines/dxskills/skills/dx-map/workflow.md) | 关系与流程 → 空间结构 |
+| [dx-voice](plugins/human-adhd-communication/skills/human-adhd-communication/references/engines/dxskills/skills/dx-voice/workflow.md) | 语音 → 结构化内容 |
 
 </details>
 
@@ -200,23 +201,7 @@ flowchart TD
 
 **目前尚无本项目的实际 Token 对照结果。** 不将上游 Caveman 的性能数字当作本项目的测试成绩。
 
-测试方法：[references/validation.md](references/validation.md) · [测试案例](references/test-cases.md)。
-
-## 项目结构
-
-```text
-human-adhd-communication/
-├── SKILL.md             # 唯一入口
-├── references/
-│   ├── routing.md       # 按需调用
-│   ├── engines/         # 四个原始引擎的非执行参考文件
-│   ├── validation.md
-│   └── test-cases.md
-├── README.md
-└── SOURCES.md
-```
-
-完整本地工具、脚本及上游子模块保留在 [full-upstream 分支](https://github.com/JackZ00/Human-ADHD-Communication/tree/full-upstream)。默认分支为云端单一 Skill 格式，不附带可执行脚本或本地渲染器。
+测试方法：[references/validation.md](plugins/human-adhd-communication/skills/human-adhd-communication/references/validation.md) · [测试案例](plugins/human-adhd-communication/skills/human-adhd-communication/references/test-cases.md)。
 
 ## 验收与限制
 
@@ -238,7 +223,7 @@ human-adhd-communication/
 - [Caveman](https://github.com/JuliusBrussee/caveman) — Apache-2.0，含历史 MIT 和第三方声明
 - [Visual Explainer](https://github.com/nicobailon/visual-explainer) — MIT
 
-保留上游许可及版权声明；锁定版本、范围与限制见 [SOURCES.md](SOURCES.md)。不代表上游作者背书；重新分发前核查对应文件授权。
+保留上游许可及版权声明；锁定版本、范围与限制见 [SOURCES.md](plugins/human-adhd-communication/skills/human-adhd-communication/SOURCES.md)。不代表上游作者背书；重新分发前核查对应文件授权。
 
 ## English overview
 

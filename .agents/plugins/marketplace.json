@@ -1,0 +1,20 @@
+{
+  "name": "human-adhd-communication",
+  "interface": {
+    "displayName": "Human ADHD Communication"
+  },
+  "plugins": [
+    {
+      "name": "human-adhd-communication",
+      "source": {
+        "source": "local",
+        "path": "./plugins/human-adhd-communication"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
