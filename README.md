@@ -1,4 +1,4 @@
-# JZ-Communication
+# Human-ADHD-Communication
 Visual-first, concise, linear communication with on-demand original workflows.
 
 ## Where the original skills are
