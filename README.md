@@ -26,17 +26,18 @@ An Agent Skill for visual-first, concise, accessible human communication, with o
 
 ## 快速安装
 
-### 方式 A：安装完整 Skill
+**ChatGPT 云端：** [下载 master ZIP](https://github.com/JackZ00/Human-ADHD-Communication/archive/refs/heads/master.zip)，在 Plugins → Skills → Add → Upload from your computer 上传。此包只有一个根 SKILL.md。实际上传、安全扫描和账户权限仍需验证。
+
+### 方式 A：安装单入口 Skill
 
 ```bash
 git clone https://github.com/JackZ00/Human-ADHD-Communication.git human-adhd-communication
 cd human-adhd-communication
-python3 tests/check_v2.py
 ```
 
 将整个目录放入 Agent 支持的 Skill 搜索路径，或通过其 Skill 管理界面注册根目录的 [SKILL.md](SKILL.md)。
 
-**只注册一个入口：human-adhd-communication。** 不要分别自动注册 engines/ 内的原始 Skill，否则可能重复加载。
+**只注册一个入口：human-adhd-communication。** 不要分别自动注册 references/engines/ 内的原始 Skill，否则可能重复加载。
 
 | 环境 | 安装方式 |
 |---|---|
@@ -57,10 +58,10 @@ python3 tests/check_v2.py
 ### 方式 C：获取完整上游资源（可选）
 
 ```bash
-git submodule update --init --recursive
+git clone --branch full-upstream --recurse-submodules https://github.com/JackZ00/Human-ADHD-Communication.git human-adhd-communication-local
 ```
 
-普通对话不需要初始化子模块。渲染、转录或其他扩展工具可能需要额外依赖；执行前核对原项目文档和权限。
+默认分支不含子模块；上述命令仅用于获取独立的本地完整版本。渲染、转录或其他扩展工具可能需要额外依赖；执行前核对原项目文档和权限。
 
 ## 使用示例
 
@@ -151,28 +152,28 @@ flowchart TD
 
 例如，Caveman 的精简规则不能破坏 dx-write 的真实个人语气；风险、否定条件、不可逆操作必须表达清楚；视觉效果不能替代证据。
 
-详见 [core/routing.md](core/routing.md)。
+详见 [references/routing.md](references/routing.md)。
 
 ## 四个原始引擎如何协作
 
 | 引擎 | 表达链位置 | 原始能力 |
 |---|---|---|
-| [ADHD Responder](engines/adhd-responder/skill.md) | 信息组织、输出检查 | 表达结构、阅读锚点、步骤与自检 |
-| [DxSkills](engines/dxskills/) | 输入理解、信息整理、写作 | 六个原始子技能及模板 |
-| [Caveman](engines/caveman/skills/caveman/SKILL.md) | 语言生成 | 技术事实保护、精简模式及例外 |
-| [Visual Explainer](engines/visual-explainer/plugins/visual-explainer/SKILL.md) | 视觉生成 | 设计规范、命令、模板、主要渲染工具 |
+| [ADHD Responder](references/engines/adhd-responder/workflow.md) | 信息组织、输出检查 | 表达结构、阅读锚点、步骤与自检 |
+| [DxSkills](references/engines/dxskills/) | 输入理解、信息整理、写作 | 六个原始子技能及模板 |
+| [Caveman](references/engines/caveman/skills/caveman/workflow.md) | 语言生成 | 技术事实保护、精简模式及例外 |
+| [Visual Explainer](references/engines/visual-explainer/plugins/visual-explainer/workflow.md) | 视觉生成 | 设计规范、命令、模板、渲染设计参考 |
 
 <details>
 <summary>展开：DxSkills 的六个模块</summary>
 
 | 模块 | 功能 |
 |---|---|
-| [dx-dump](engines/dxskills/skills/dx-dump/SKILL.md) | 零散想法 → 结构化方案 |
-| [dx-read](engines/dxskills/skills/dx-read/SKILL.md) | 长文 → 重点、证据和决策 |
-| [dx-write](engines/dxskills/skills/dx-write/SKILL.md) | 草稿 → 保留原有语气 |
-| [dx-interview](engines/dxskills/skills/dx-interview/SKILL.md) | 不明确需求 → 分阶段访谈 |
-| [dx-map](engines/dxskills/skills/dx-map/SKILL.md) | 关系与流程 → 空间结构 |
-| [dx-voice](engines/dxskills/skills/dx-voice/SKILL.md) | 语音 → 结构化内容 |
+| [dx-dump](references/engines/dxskills/skills/dx-dump/workflow.md) | 零散想法 → 结构化方案 |
+| [dx-read](references/engines/dxskills/skills/dx-read/workflow.md) | 长文 → 重点、证据和决策 |
+| [dx-write](references/engines/dxskills/skills/dx-write/workflow.md) | 草稿 → 保留原有语气 |
+| [dx-interview](references/engines/dxskills/skills/dx-interview/workflow.md) | 不明确需求 → 分阶段访谈 |
+| [dx-map](references/engines/dxskills/skills/dx-map/workflow.md) | 关系与流程 → 空间结构 |
+| [dx-voice](references/engines/dxskills/skills/dx-voice/workflow.md) | 语音 → 结构化内容 |
 
 </details>
 
@@ -191,7 +192,7 @@ flowchart TD
 
 不预读全部目录；不重复读取当前上下文已有的同版本文件；不为生成页面读取渲染器全部源码；不默认启用上游自动更新、后台服务或全局激活。README 是人类文档，不是每轮必读文件。
 
-这是提示词层的按需加载机制，不是硬性 Token 限制器。如果宿主强制注入所有文件，或保留大量历史上下文，JZ 的规则无法单独消除这些成本。
+这是提示词层的按需加载机制，不是硬性 Token 限制器。如果宿主强制注入所有文件，或保留大量历史上下文，本 Skill 的规则无法单独消除这些成本。
 
 ### 如何验证节省效果？
 
@@ -199,27 +200,23 @@ flowchart TD
 
 **目前尚无本项目的实际 Token 对照结果。** 不将上游 Caveman 的性能数字当作本项目的测试成绩。
 
-测试方法：[workflows/validation.md](workflows/validation.md) · [测试案例](tests/v2-cases.md)。
+测试方法：[references/validation.md](references/validation.md) · [测试案例](references/test-cases.md)。
 
 ## 项目结构
 
 ```text
 human-adhd-communication/
-├── SKILL.md          # 单一运行入口
-├── core/             # 调度和冲突处理
-├── engines/          # 直接可见的原始能力
-│   ├── adhd-responder/
-│   ├── dxskills/
-│   ├── caveman/
-│   └── visual-explainer/
-├── upstream/         # 完整上游仓库的固定版本
-├── workflows/        # 验收方法
-├── tests/            # 检查脚本和测试案例
-├── references/       # 历史 v1，不参与新版路由
-└── SOURCES.md        # 来源及授权
+├── SKILL.md             # 唯一入口
+├── references/
+│   ├── routing.md       # 按需调用
+│   ├── engines/         # 四个原始引擎的非执行参考文件
+│   ├── validation.md
+│   └── test-cases.md
+├── README.md
+└── SOURCES.md
 ```
 
-当前直接镜像的是主要工作流、模板及相关工具，并非四个项目的所有文件。其他资源和依赖可从锁定的 upstream/ 获取。
+完整本地工具、脚本及上游子模块保留在 [full-upstream 分支](https://github.com/JackZ00/Human-ADHD-Communication/tree/full-upstream)。默认分支为云端单一 Skill 格式，不附带可执行脚本或本地渲染器。
 
 ## 验收与限制
 

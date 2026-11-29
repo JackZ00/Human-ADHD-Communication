@@ -1,3 +1,0 @@
-# Validation
-Run python3 tests/check_v2.py for direct entry files. Compare the direct mirrors against the pinned upstream trees; note exclusions in SOURCES.md. Full upstream checkouts are optional and must match recorded pins.
-For runtime, compare no skill, four full entry files, v1 and JZ-Communication using identical prompts, model, settings, fresh sessions and comparable caching. Record actual input/output/cached tokens, read paths, latency, fidelity and time to locate conclusion. Repeat at least three times; report medians and ranges. See tests/v2-cases.md. Check visual renderer and actual rendered output if supported. No runtime or token benchmark has been completed.
